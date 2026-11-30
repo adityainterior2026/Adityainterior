@@ -13,6 +13,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { PageShell, SectionHeading } from "@/components/site";
 import { businessConfig, categories, images } from "@/lib/furniture-data";
+import homeVideo from "@/assets/home-video-optimized.mp4";
 import bedroomCatalogue from "@/assets/Aditya_Furniture_Interior_Bedroom_Package_Catalogue.pdf";
 import interiorCatalogue from "@/assets/Aditya_Furniture_Interior_Catalogue.pdf";
 import kitchenCatalogue from "@/assets/Aditya_Furniture_Interior_Modular_Kitchen_Packages.pdf";
@@ -277,7 +278,7 @@ function HomePage() {
         </div>
         <div className="craft-image image-reveal">
           <video
-            src="/video.mp4"
+            src={homeVideo}
             autoPlay
             muted
             loop
