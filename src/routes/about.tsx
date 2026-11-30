@@ -3,26 +3,16 @@ import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PageIntro, PageShell, SectionHeading } from "@/components/site";
 import { images } from "@/lib/furniture-data";
+import { createSeo } from "@/lib/seo";
 
 export const Route = createFileRoute("/about")({
-  head: () => ({
-    meta: [
-      { title: "About | Aditya Furniture and Interior" },
-      {
-        name: "description",
-        content:
-          "Direct manufacturers of complete home interior furniture, from measurement and 3D design to manufacturing and installation.",
-      },
-      { property: "og:title", content: "About | Aditya Furniture and Interior" },
-      {
-        property: "og:description",
-        content:
-          "Manufacturer of total home interior furniture with complete end-to-end solutions.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: () =>
+    createSeo({
+      title: "About | Aditya Furniture and Interior",
+      description:
+        "Meet the direct manufacturers behind complete home interiors, from measurement and 3D design to manufacturing and installation in Pune.",
+      path: "/about",
+    }),
   component: AboutPage,
 });
 

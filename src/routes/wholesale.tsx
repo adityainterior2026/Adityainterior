@@ -1,8 +1,15 @@
 ﻿import { createFileRoute } from "@tanstack/react-router";
 import { PageShell, PageIntro, InquiryForm } from "@/components/site";
 import { images } from "@/lib/furniture-data";
+import { createSeo } from "@/lib/seo";
 export const Route = createFileRoute("/wholesale")({
-  head: () => ({ meta: [{ title: "Home Interior Enquiry | Aditya Furniture and Interior" }] }),
+  head: () =>
+    createSeo({
+      title: "Home Interior Enquiry | Aditya Furniture and Interior",
+      description:
+        "Discuss measurements, 3D design, manufacturing and installation for your complete home interior project in Pune.",
+      path: "/wholesale",
+    }),
   component: Wholesale,
 });
 function Wholesale() {

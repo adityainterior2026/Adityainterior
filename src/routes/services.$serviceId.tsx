@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PageIntro, PageShell, SectionHeading, WhatsAppButton } from "@/components/site";
 import { getService, services } from "@/lib/service-data";
+import { createSeo } from "@/lib/seo";
 
 export const Route = createFileRoute("/services/$serviceId")({
   loader: ({ params }) => {
@@ -10,17 +11,13 @@ export const Route = createFileRoute("/services/$serviceId")({
     if (!service) throw notFound();
     return service;
   },
-  head: ({ loaderData }) => ({
-    meta: [
-      {
-        title: `${loaderData?.name ?? "Interior Service"} | Aditya Furniture and Interior`,
-      },
-      {
-        name: "description",
-        content: loaderData?.shortDescription ?? "Complete home interior services in Pune.",
-      },
-    ],
-  }),
+  head: ({ loaderData, params }) =>
+    createSeo({
+      title: `${loaderData?.name ?? "Interior Service"} | Aditya Furniture and Interior`,
+      description: loaderData?.shortDescription ?? "Complete home interior services in Pune.",
+      path: `/services/${params.serviceId}`,
+      image: loaderData?.image,
+    }),
   component: ServiceDetailPage,
 });
 
@@ -34,9 +31,7 @@ const processSteps = [
 function ServiceDetailPage() {
   const service = Route.useLoaderData();
   const serviceIndex = services.findIndex((item) => item.id === service.id);
-  const related = [1, 2, 3].map(
-    (offset) => services[(serviceIndex + offset) % services.length]!,
-  );
+  const related = [1, 2, 3].map((offset) => services[(serviceIndex + offset) % services.length]!);
 
   return (
     <PageShell>

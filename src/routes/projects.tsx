@@ -2,8 +2,15 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Gallery } from "@/components/gallery";
 import { PageShell, PageIntro } from "@/components/site";
 import { images } from "@/lib/furniture-data";
+import { createSeo } from "@/lib/seo";
 export const Route = createFileRoute("/projects")({
-  head: () => ({ meta: [{ title: "Interior Ideas | Aditya Furniture and Interior" }] }),
+  head: () =>
+    createSeo({
+      title: "Interior Projects & Ideas | Aditya Furniture and Interior",
+      description:
+        "Browse modular kitchens, wardrobes, living spaces, bedrooms, ceilings and complete home interior inspiration from Aditya Furniture and Interior.",
+      path: "/projects",
+    }),
   component: Projects,
 });
 function Projects() {

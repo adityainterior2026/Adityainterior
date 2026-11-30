@@ -2,7 +2,7 @@ import { ScrollAnimations } from "@/components/scroll-animations";
 import { Reveal } from "@/components/reveal";
 import { useEffect, useState, type FormEvent, type ReactNode } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
-import { ArrowDownRight, ArrowRight, Menu, MessageCircle, X } from "lucide-react";
+import { ArrowDownRight, ArrowRight, Menu, MessageCircle, Phone, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { businessConfig, whatsappLink } from "@/lib/furniture-data";
 import { services } from "@/lib/service-data";
@@ -38,7 +38,7 @@ export function SiteHeader() {
   return (
     <header className={`site-header ${scrolled || menuOpen ? "site-header-scrolled" : ""}`}>
       <div className="section-wrap header-inner">
-        <Link to="/" aria-label="Aditya Furniture and Interior home" className="brand-lockup">
+        <Link to="/" className="brand-lockup">
           <img className="brand-mark" src={brandLogo} alt="" width="52" height="52" />
           <span className="brand-wordmark">
             <strong>ADITYA</strong>
@@ -204,6 +204,28 @@ export function SiteFooter() {
   );
 }
 
+function MobileActionBar() {
+  const primaryPhone = businessConfig.phoneNumbers[0];
+
+  return (
+    <nav className="mobile-inquiry" aria-label="Quick contact">
+      <a className="mobile-inquiry-call" href={primaryPhone.href}>
+        <Phone aria-hidden="true" size={18} />
+        <span>Call now</span>
+      </a>
+      <a
+        className="mobile-inquiry-whatsapp"
+        href={whatsappLink("Hello, I would like to enquire about Aditya Furniture and Interior.")}
+        target="_blank"
+        rel="noreferrer"
+      >
+        <MessageCircle aria-hidden="true" size={18} />
+        <span>WhatsApp</span>
+      </a>
+    </nav>
+  );
+}
+
 export function PageShell({ children }: { children: ReactNode }) {
   return (
     <>
@@ -213,6 +235,7 @@ export function PageShell({ children }: { children: ReactNode }) {
       <SiteHeader />
       <main id="main-content">{children}</main>
       <SiteFooter />
+      <MobileActionBar />
       <ScrollAnimations />
     </>
   );

@@ -11,8 +11,15 @@ import customKitchen from "@/assets/custom-kitchen-configurator.png";
 import kitchenForestWalnut from "@/assets/custom-kitchen-forest-walnut.png";
 import kitchenMidnightLuxe from "@/assets/custom-kitchen-midnight-luxe.png";
 import kitchenClayCashmere from "@/assets/custom-kitchen-clay-cashmere.png";
+import { createSeo } from "@/lib/seo";
 export const Route = createFileRoute("/custom-furniture")({
-  head: () => ({ meta: [{ title: "Custom Furniture | Aditya Furniture and Interior" }] }),
+  head: () =>
+    createSeo({
+      title: "Custom Furniture | Aditya Furniture and Interior",
+      description:
+        "Plan made-to-measure beds, wardrobes, sofas, dining tables, TV units, kitchens and custom furniture manufactured for your Pune home.",
+      path: "/custom-furniture",
+    }),
   component: Custom,
 });
 const steps = [

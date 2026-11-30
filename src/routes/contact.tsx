@@ -2,8 +2,15 @@ import { createFileRoute } from "@tanstack/react-router";
 import { PageShell, PageIntro, InquiryForm, WhatsAppButton } from "@/components/site";
 import { businessConfig } from "@/lib/furniture-data";
 import { Clock3, Globe2, Mail, MapPin, Phone } from "lucide-react";
+import { createSeo } from "@/lib/seo";
 export const Route = createFileRoute("/contact")({
-  head: () => ({ meta: [{ title: "Contact | Aditya Furniture and Interior" }] }),
+  head: () =>
+    createSeo({
+      title: "Contact | Aditya Furniture and Interior",
+      description:
+        "Contact Aditya Furniture and Interior in Pune for modular kitchens, custom furniture, showroom visits and complete home interior quotations.",
+      path: "/contact",
+    }),
   component: Contact,
 });
 function Contact() {
@@ -100,7 +107,10 @@ function Contact() {
           ]}
         />
       </section>
-      <section className="section-wrap map-embed" aria-label="Aditya Furniture and Interior location">
+      <section
+        className="section-wrap map-embed"
+        aria-label="Aditya Furniture and Interior location"
+      >
         <iframe
           src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d786.158829729273!2d73.92084798109462!3d18.548148614390097!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMTjCsDMyJzUzLjQiTiA3M8KwNTUnMTYuMyJF!5e1!3m2!1sen!2sin!4v1794889221137!5m2!1sen!2sin"
           title="Aditya Furniture and Interior on Google Maps"

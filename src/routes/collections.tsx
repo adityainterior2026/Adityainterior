@@ -3,11 +3,16 @@ import { ArrowUpRight } from "lucide-react";
 import { PageIntro, PageShell, SectionHeading } from "@/components/site";
 import { images } from "@/lib/furniture-data";
 import { services } from "@/lib/service-data";
+import { createSeo } from "@/lib/seo";
 
 export const Route = createFileRoute("/collections")({
-  head: () => ({
-    meta: [{ title: "Modular Kitchen & Furniture | Aditya Furniture and Interior" }],
-  }),
+  head: () =>
+    createSeo({
+      title: "Modular Kitchen & Furniture | Aditya Furniture and Interior",
+      description:
+        "Explore modular kitchens, wardrobes, TV units, custom furniture, ceilings, painting and complete home interior services in Pune.",
+      path: "/collections",
+    }),
   component: Collections,
 });
 
@@ -20,7 +25,10 @@ const furnitureFinishes = [
 ];
 
 const manufacturingStandards = [
-  ["Boards & plywood", "BWP plywood from Greenply or Century, plus HDHMR for suitable applications."],
+  [
+    "Boards & plywood",
+    "BWP plywood from Greenply or Century, plus HDHMR for suitable applications.",
+  ],
   ["Laminates", "Greenlam, Merino and an extensive choice of mica, colors and textures."],
   ["Hardware", "Hettich, Hafele and Godrej hardware options selected for the project."],
 ];

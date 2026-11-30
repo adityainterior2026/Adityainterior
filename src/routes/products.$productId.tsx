@@ -4,18 +4,21 @@ import { PageShell, WhatsAppButton, SectionHeading } from "@/components/site";
 import { ProductGrid } from "@/components/products";
 import { products, images } from "@/lib/furniture-data";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
+import { createSeo } from "@/lib/seo";
 export const Route = createFileRoute("/products/$productId")({
   loader: ({ params }) => {
     const product = products.find((item) => item.id === params.productId);
     if (!product) throw notFound();
     return product;
   },
-  head: ({ loaderData }) => ({
-    meta: [
-      { title: `${loaderData?.name ?? "Furniture"} | Aditya Furniture and Interior` },
-      { name: "description", content: loaderData?.description ?? "Custom furniture enquiry." },
-    ],
-  }),
+  head: ({ loaderData, params }) =>
+    createSeo({
+      title: `${loaderData?.name ?? "Furniture"} | Aditya Furniture and Interior`,
+      description: loaderData?.description ?? "Custom furniture enquiry.",
+      path: `/products/${params.productId}`,
+      image: loaderData?.image,
+      type: "product",
+    }),
   component: Detail,
 });
 function Detail() {

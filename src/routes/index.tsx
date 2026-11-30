@@ -17,26 +17,16 @@ import homeVideo from "@/assets/home-video-optimized.mp4";
 import bedroomCatalogue from "@/assets/Aditya_Furniture_Interior_Bedroom_Package_Catalogue.pdf";
 import interiorCatalogue from "@/assets/Aditya_Furniture_Interior_Catalogue.pdf";
 import kitchenCatalogue from "@/assets/Aditya_Furniture_Interior_Modular_Kitchen_Packages.pdf";
+import { createSeo } from "@/lib/seo";
 
 export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title: "Aditya Furniture and Interior | Complete Home Interiors" },
-      {
-        name: "description",
-        content:
-          "Direct manufacturers of complete home interiors, modular kitchens, customized furniture, false ceilings, wall painting and panelling.",
-      },
-      { property: "og:title", content: "Aditya Furniture and Interior | Complete Home Interiors" },
-      {
-        property: "og:description",
-        content:
-          "Manufacturer of total home interior furniture with end-to-end design, manufacturing and installation.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: () =>
+    createSeo({
+      title: "Aditya Furniture and Interior | Complete Home Interiors",
+      description:
+        "Direct manufacturers of complete home interiors, modular kitchens, customized furniture, false ceilings, wall painting and panelling in Pune.",
+      path: "/",
+    }),
   component: HomePage,
 });
 
@@ -149,7 +139,7 @@ function HomePage() {
         <div className="welcome-video-frame">
           <video
             className="welcome-video"
-            src="/video.mp4"
+            src={homeVideo}
             controls
             autoPlay
             muted

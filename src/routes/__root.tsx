@@ -82,17 +82,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { title: "Aditya Furniture and Interior | Complete Home Interiors" },
       {
         name: "description",
-        content: "Discover considered furniture and bespoke pieces for contemporary Indian homes.",
+        content:
+          "Direct manufacturers of modular kitchens, custom furniture and complete home interiors in Pune.",
       },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Aditya Furniture and Interior | Complete Home Interiors" },
-      {
-        property: "og:description",
-        content: "Discover considered furniture and bespoke pieces for contemporary Indian homes.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
+      { name: "author", content: "Aditya Furniture and Interior" },
     ],
     links: [
       {

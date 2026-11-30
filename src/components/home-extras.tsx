@@ -81,10 +81,7 @@ export function ProjectVideos() {
         <span>
           {String(i + 1).padStart(2, "0")} / {String(projectVideos.length).padStart(2, "0")}
         </span>
-        <button
-          aria-label="Next projects"
-          onClick={() => setI((i + 1) % projectVideos.length)}
-        >
+        <button aria-label="Next projects" onClick={() => setI((i + 1) % projectVideos.length)}>
           →
         </button>
       </div>
