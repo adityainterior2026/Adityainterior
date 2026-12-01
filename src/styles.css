@@ -2025,6 +2025,22 @@ button:disabled {
   min-height: 105px;
   resize: vertical;
 }
+.field input[aria-invalid="true"],
+.field select[aria-invalid="true"],
+.field textarea[aria-invalid="true"] {
+  border-bottom-color: #a3261d;
+}
+.field input:focus-visible,
+.field select:focus-visible,
+.field textarea:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--walnut) 45%, transparent);
+  outline-offset: 4px;
+}
+.field-error {
+  color: #a3261d;
+  font-size: 11px;
+  line-height: 1.4;
+}
 .field-wide {
   grid-column: 1/-1;
 }

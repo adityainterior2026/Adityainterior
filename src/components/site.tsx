@@ -1,6 +1,6 @@
 import { ScrollAnimations } from "@/components/scroll-animations";
 import { Reveal } from "@/components/reveal";
-import { useEffect, useState, type FormEvent, type ReactNode } from "react";
+import { useEffect, useId, useState, type FormEvent, type ReactNode } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { ArrowDownRight, ArrowRight, Menu, MessageCircle, Phone, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -10,6 +10,54 @@ import brandLogo from "@/assets/aditya-furniture-logo.webp";
 
 const WEB3FORMS_ACCESS_KEY = "a2c06e00-c204-48d1-8e35-a478e9c2eec8";
 const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
+
+type InquiryField = {
+  name: string;
+  label: string;
+  type?: string;
+  required?: boolean;
+  options?: string[];
+  placeholder?: string;
+};
+
+export function validateInquiryField(field: InquiryField, rawValue: FormDataEntryValue | null) {
+  const value = typeof rawValue === "string" ? rawValue.trim() : "";
+
+  if (field.required && !value) return `${field.label} is required.`;
+  if (!value) return "";
+
+  if (field.name === "name") {
+    if (value.length < 2 || value.length > 80) return "Enter a name between 2 and 80 characters.";
+    if (!/^[\p{L}][\p{L}\s.'-]*$/u.test(value)) {
+      return "Enter a valid name using letters, spaces, apostrophes or hyphens.";
+    }
+  }
+
+  if (field.type === "tel") {
+    const digits = value.replace(/\D/g, "");
+    if (!/^[+\d\s()-]+$/.test(value) || !/^(?:91)?[6-9]\d{9}$/.test(digits)) {
+      return "Enter a valid 10-digit Indian mobile number.";
+    }
+  }
+
+  if (field.type === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/i.test(value)) {
+    return "Enter a valid email address.";
+  }
+
+  if (field.type === "textarea" && field.required && value.length < 10) {
+    return `${field.label} must be at least 10 characters.`;
+  }
+
+  if (field.type === "textarea" && value.length > 1500) {
+    return `${field.label} must be 1,500 characters or fewer.`;
+  }
+
+  if (field.type === "number" && (!Number.isFinite(Number(value)) || Number(value) < 1)) {
+    return `${field.label} must be greater than zero.`;
+  }
+
+  return "";
+}
 
 const allNavItems = [
   ["Home", "/"],
@@ -313,27 +361,55 @@ export function InquiryForm({
   button = "Send enquiry",
 }: {
   title?: string;
-  fields: {
-    name: string;
-    label: string;
-    type?: string;
-    required?: boolean;
-    options?: string[];
-    placeholder?: string;
-  }[];
+  fields: InquiryField[];
   button?: string;
 }) {
-  const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
+  const formId = useId().replace(/:/g, "");
+  const [status, setStatus] = useState<"idle" | "invalid" | "submitting" | "success" | "error">(
+    "idle",
+  );
+  const [errors, setErrors] = useState<Record<string, string>>({});
   const autocompleteFor = (name: string) => {
     if (name === "name") return "name";
     if (name === "phone") return "tel";
     if (name === "email") return "email";
     return undefined;
   };
+  const validateOne = (field: InquiryField, value: FormDataEntryValue | null) => {
+    const message = validateInquiryField(field, value);
+    setErrors((current) => {
+      if (current[field.name] === message) return current;
+      const next = { ...current };
+      if (message) next[field.name] = message;
+      else delete next[field.name];
+      return next;
+    });
+    return message;
+  };
   const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const formElement = event.currentTarget;
     const form = new FormData(formElement);
+    const validationErrors = Object.fromEntries(
+      fields
+        .map((field) => [field.name, validateInquiryField(field, form.get(field.name))] as const)
+        .filter(([, message]) => Boolean(message)),
+    );
+
+    if (Object.keys(validationErrors).length > 0) {
+      setErrors(validationErrors);
+      setStatus("invalid");
+      const firstInvalidName = fields.find((field) => validationErrors[field.name])?.name;
+      if (firstInvalidName) {
+        formElement.querySelector<HTMLElement>(`[name="${firstInvalidName}"]`)?.focus();
+      }
+      return;
+    }
+
+    setErrors({});
+    for (const [name, value] of form.entries()) {
+      if (typeof value === "string") form.set(name, value.trim());
+    }
     form.append("access_key", WEB3FORMS_ACCESS_KEY);
     form.append("subject", `New website enquiry: ${title}`);
     form.append("from_name", "Aditya Furniture and Interior Website");
@@ -348,6 +424,7 @@ export function InquiryForm({
       if (!response.ok || !result.success) throw new Error("Web3Forms submission failed");
 
       formElement.reset();
+      setErrors({});
       setStatus("success");
     } catch (error) {
       console.error(error);
@@ -355,7 +432,7 @@ export function InquiryForm({
     }
   };
   return (
-    <form className="inquiry-form" onSubmit={submit}>
+    <form className="inquiry-form" onSubmit={submit} noValidate>
       <input
         type="checkbox"
         name="botcheck"
@@ -366,48 +443,70 @@ export function InquiryForm({
       />
       <h3 className="serif">{title}</h3>
       <div className="form-grid">
-        {fields.map((field) => (
-          <label
-            key={field.name}
-            className={field.type === "textarea" ? "field field-wide" : "field"}
-          >
-            <span>
-              {field.label}
-              {field.required && <i> *</i>}
-            </span>
-            {field.options ? (
-              <select name={field.name} required={field.required} defaultValue="">
-                <option value="" disabled>
-                  Select one
-                </option>
-                {field.options.map((option) => (
-                  <option key={option}>{option}</option>
-                ))}
-              </select>
-            ) : field.type === "textarea" ? (
-              <textarea
-                name={field.name}
-                required={field.required}
-                placeholder={field.placeholder}
-                rows={4}
-              />
-            ) : (
-              <input
-                name={field.name}
-                type={field.type || "text"}
-                autoComplete={autocompleteFor(field.name)}
-                inputMode={field.type === "tel" ? "tel" : undefined}
-                min={field.type === "number" ? 1 : undefined}
-                pattern={field.type === "tel" ? "[+]?[0-9 ]{10,18}" : undefined}
-                title={
-                  field.type === "tel" ? "Enter a valid phone number (10-18 characters)" : undefined
-                }
-                required={field.required}
-                placeholder={field.placeholder}
-              />
-            )}
-          </label>
-        ))}
+        {fields.map((field) => {
+          const errorId = `${formId}-${field.name}-error`;
+          const inputProps = {
+            "aria-invalid": Boolean(errors[field.name]),
+            "aria-describedby": errors[field.name] ? errorId : undefined,
+            onBlur: (
+              event: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>,
+            ) => validateOne(field, event.currentTarget.value),
+            onChange: (
+              event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>,
+            ) => {
+              if (errors[field.name]) validateOne(field, event.currentTarget.value);
+              if (status !== "idle" && status !== "submitting") setStatus("idle");
+            },
+          };
+
+          return (
+            <label
+              key={field.name}
+              className={field.type === "textarea" ? "field field-wide" : "field"}
+            >
+              <span>
+                {field.label}
+                {field.required && <i aria-hidden="true"> *</i>}
+              </span>
+              {field.options ? (
+                <select name={field.name} required={field.required} defaultValue="" {...inputProps}>
+                  <option value="" disabled>
+                    Select one
+                  </option>
+                  {field.options.map((option) => (
+                    <option key={option}>{option}</option>
+                  ))}
+                </select>
+              ) : field.type === "textarea" ? (
+                <textarea
+                  name={field.name}
+                  required={field.required}
+                  placeholder={field.placeholder}
+                  rows={4}
+                  maxLength={1500}
+                  {...inputProps}
+                />
+              ) : (
+                <input
+                  name={field.name}
+                  type={field.type || "text"}
+                  autoComplete={autocompleteFor(field.name)}
+                  inputMode={field.type === "tel" ? "tel" : undefined}
+                  min={field.type === "number" ? 1 : undefined}
+                  maxLength={field.name === "name" ? 80 : field.type === "email" ? 254 : 120}
+                  required={field.required}
+                  placeholder={field.placeholder}
+                  {...inputProps}
+                />
+              )}
+              {errors[field.name] && (
+                <small id={errorId} className="field-error" role="alert">
+                  {errors[field.name]}
+                </small>
+              )}
+            </label>
+          );
+        })}
       </div>
       <div className="form-submit">
         <Button type="submit" disabled={status === "submitting"}>
@@ -417,9 +516,11 @@ export function InquiryForm({
         <p aria-live="polite" role={status === "error" ? "alert" : undefined}>
           {status === "success"
             ? "Thank you. Your enquiry has been sent to our team."
-            : status === "error"
-              ? "We could not send your enquiry. Please try again or contact us on WhatsApp."
-              : "Send your details and our team will contact you about your project."}
+            : status === "invalid"
+              ? "Please correct the highlighted fields before sending your enquiry."
+              : status === "error"
+                ? "We could not send your enquiry. Please try again or contact us on WhatsApp."
+                : "Send your details and our team will contact you about your project."}
         </p>
       </div>
     </form>
