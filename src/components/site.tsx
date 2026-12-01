@@ -20,6 +20,12 @@ type InquiryField = {
   placeholder?: string;
 };
 
+export function normalizeIndianPhoneInput(rawValue: string) {
+  let digits = rawValue.replace(/\D/g, "");
+  if (digits.startsWith("91") && digits.length > 10) digits = digits.slice(2);
+  return digits.slice(0, 10);
+}
+
 export function validateInquiryField(field: InquiryField, rawValue: FormDataEntryValue | null) {
   const value = typeof rawValue === "string" ? rawValue.trim() : "";
 
@@ -454,7 +460,14 @@ export function InquiryForm({
             onChange: (
               event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>,
             ) => {
-              if (errors[field.name]) validateOne(field, event.currentTarget.value);
+              let value = event.currentTarget.value;
+              if (field.type === "tel") {
+                value = normalizeIndianPhoneInput(value);
+                event.currentTarget.value = value;
+              }
+              if (errors[field.name] || (field.type === "tel" && value.length === 10)) {
+                validateOne(field, value);
+              }
               if (status !== "idle" && status !== "submitting") setStatus("idle");
             },
           };
@@ -491,11 +504,24 @@ export function InquiryForm({
                   name={field.name}
                   type={field.type || "text"}
                   autoComplete={autocompleteFor(field.name)}
-                  inputMode={field.type === "tel" ? "tel" : undefined}
+                  inputMode={field.type === "tel" ? "numeric" : undefined}
                   min={field.type === "number" ? 1 : undefined}
-                  maxLength={field.name === "name" ? 80 : field.type === "email" ? 254 : 120}
+                  maxLength={
+                    field.type === "tel"
+                      ? 16
+                      : field.name === "name"
+                        ? 80
+                        : field.type === "email"
+                          ? 254
+                          : 120
+                  }
+                  pattern={field.type === "tel" ? "[6-9][0-9]{9}" : undefined}
+                  title={field.type === "tel" ? "Enter a 10-digit Indian mobile number" : undefined}
                   required={field.required}
-                  placeholder={field.placeholder}
+                  placeholder={
+                    field.placeholder ||
+                    (field.type === "tel" ? "10-digit mobile number" : undefined)
+                  }
                   {...inputProps}
                 />
               )}

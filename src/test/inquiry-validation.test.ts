@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { validateInquiryField } from "@/components/site";
+import { normalizeIndianPhoneInput, validateInquiryField } from "@/components/site";
 
 describe("inquiry form validation", () => {
   it("requires fields marked as required and trims whitespace", () => {
@@ -20,6 +20,12 @@ describe("inquiry form validation", () => {
     expect(validateInquiryField(field, "98765 43210")).toBe("");
     expect(validateInquiryField(field, "+91 98765-43210")).toBe("");
     expect(validateInquiryField(field, "12345")).toContain("10-digit Indian mobile");
+  });
+
+  it("restricts phone input to ten digits and normalizes pasted country codes", () => {
+    expect(normalizeIndianPhoneInput("98765abc43210")).toBe("9876543210");
+    expect(normalizeIndianPhoneInput("+91 98765-43210")).toBe("9876543210");
+    expect(normalizeIndianPhoneInput("987654321012345")).toBe("9876543210");
   });
 
   it("validates optional emails only when supplied", () => {
