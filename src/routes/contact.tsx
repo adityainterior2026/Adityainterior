@@ -2,21 +2,9 @@ import { createFileRoute } from "@tanstack/react-router";
 import { PageShell, PageIntro, InquiryForm, WhatsAppButton } from "@/components/site";
 import { businessConfig } from "@/lib/furniture-data";
 import { Clock3, Globe2, Mail, MapPin, Phone } from "lucide-react";
-import { createSeo } from "@/lib/seo";
+import { getStaticSeo } from "@/lib/seo";
 export const Route = createFileRoute("/contact")({
-  head: () =>
-    createSeo({
-      title: "Contact | Aditya Furniture and Interior",
-      description:
-        "Contact Aditya Furniture and Interior in Pune for modular kitchens, custom furniture, showroom visits and complete home interior quotations.",
-      path: "/contact",
-      keywords: [
-        "contact interior designer Pune",
-        "interior showroom Pune",
-        "home interior consultation Pune",
-        "interior quotation Pune",
-      ],
-    }),
+  head: () => getStaticSeo("contact"),
   component: Contact,
 });
 function Contact() {
@@ -25,7 +13,7 @@ function Contact() {
       <PageIntro
         eyebrow="Aditya Furniture and Interior"
         title="Plan your complete home interior."
-        description="Talk to our team about modular kitchens, custom furniture and end-to-end interior work."
+        description="Talk to our Pune interior design team about modular kitchens, customized furniture and complete home interior project quotations."
       />
       <section className="section-wrap page-section form-layout">
         <div>

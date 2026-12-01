@@ -3,22 +3,10 @@ import { ArrowUpRight } from "lucide-react";
 import { PageIntro, PageShell, SectionHeading } from "@/components/site";
 import { images } from "@/lib/furniture-data";
 import { services } from "@/lib/service-data";
-import { createSeo } from "@/lib/seo";
+import { getStaticSeo } from "@/lib/seo";
 
 export const Route = createFileRoute("/collections")({
-  head: () =>
-    createSeo({
-      title: "Modular Kitchen & Furniture | Aditya Furniture and Interior",
-      description:
-        "Explore modular kitchens, wardrobes, TV units, custom furniture, ceilings, painting and complete home interior services in Pune.",
-      path: "/collections",
-      keywords: [
-        "interior design services Pune",
-        "modular wardrobe Pune",
-        "custom TV unit Pune",
-        "home renovation Pune",
-      ],
-    }),
+  head: () => getStaticSeo("collections"),
   component: Collections,
 });
 
@@ -45,14 +33,14 @@ function Collections() {
       <PageIntro
         eyebrow="Our services"
         title="Everything your home needs."
-        description="Direct manufacturing and end-to-end interior work, tailored to your space and choice."
+        description="Explore modular kitchens, customized furniture and complete home interior services in Pune, with direct manufacturing and end-to-end execution."
         image={images.sofa}
       />
       <section className="section-wrap page-section">
         <SectionHeading
           eyebrow="Aditya Furniture and Interior"
           title="From individual furniture to the whole home."
-          copy="We are manufacturers, providing design-to-installation interior solutions."
+          copy="Our Pune team provides furniture manufacturing and design-to-installation interior solutions for homeowners, architects and residential projects."
         />
         <div className="value-grid service-page-grid">
           {services.map((service, index) => (

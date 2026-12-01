@@ -13,37 +13,7 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { SitePreloader } from "../components/site-preloader";
 import { reportLovableError } from "../lib/lovable-error-reporting";
-import { businessConfig } from "../lib/furniture-data";
-import { BASE_SEO_KEYWORDS, SITE_URL } from "../lib/seo";
-
-const localBusinessSchema = {
-  "@context": "https://schema.org",
-  "@type": ["HomeAndConstructionBusiness", "FurnitureStore"],
-  "@id": `${SITE_URL}/#business`,
-  name: "Aditya Furniture and Interior",
-  url: SITE_URL,
-  logo: `${SITE_URL}/favicon.webp`,
-  image: `${SITE_URL}/favicon.webp`,
-  telephone: businessConfig.phoneNumbers[0]?.label,
-  email: businessConfig.email,
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: businessConfig.address,
-    addressLocality: "Pune",
-    addressRegion: "Maharashtra",
-    addressCountry: "IN",
-  },
-  areaServed: {
-    "@type": "City",
-    name: "Pune",
-  },
-  openingHoursSpecification: {
-    "@type": "OpeningHoursSpecification",
-    dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Friday", "Saturday", "Sunday"],
-    opens: "10:00",
-    closes: "20:30",
-  },
-};
+import { BASE_SEO_KEYWORDS, getSiteStructuredDataScripts } from "../lib/seo";
 
 function NotFoundComponent() {
   return (
@@ -135,6 +105,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Outfit:wght@400;500;600;700&display=swap",
       },
     ],
+    scripts: getSiteStructuredDataScripts(),
   }),
   shellComponent: RootShell,
   component: RootComponent,
@@ -147,12 +118,6 @@ function RootShell({ children }: { children: ReactNode }) {
     <html lang="en">
       <head>
         <HeadContent />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(localBusinessSchema).replace(/</g, "\\u003c"),
-          }}
-        />
         <noscript>
           <style>{`.site-preloader { display: none !important; }`}</style>
         </noscript>

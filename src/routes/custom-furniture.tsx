@@ -11,21 +11,9 @@ import customKitchen from "@/assets/custom-kitchen-configurator.png";
 import kitchenForestWalnut from "@/assets/custom-kitchen-forest-walnut.png";
 import kitchenMidnightLuxe from "@/assets/custom-kitchen-midnight-luxe.png";
 import kitchenClayCashmere from "@/assets/custom-kitchen-clay-cashmere.png";
-import { createSeo } from "@/lib/seo";
+import { getStaticSeo } from "@/lib/seo";
 export const Route = createFileRoute("/custom-furniture")({
-  head: () =>
-    createSeo({
-      title: "Custom Furniture | Aditya Furniture and Interior",
-      description:
-        "Plan made-to-measure beds, wardrobes, sofas, dining tables, TV units, kitchens and custom furniture manufactured for your Pune home.",
-      path: "/custom-furniture",
-      keywords: [
-        "made to measure furniture Pune",
-        "custom sofa Pune",
-        "custom bed manufacturer Pune",
-        "custom dining table Pune",
-      ],
-    }),
+  head: () => getStaticSeo("customFurniture"),
   component: Custom,
 });
 const steps = [
@@ -169,7 +157,7 @@ function Custom() {
       <PageIntro
         eyebrow="Customized furniture · direct manufacturer"
         title="Furniture for your whole home."
-        description="Beds, wardrobes, sofas, dining tables, TV units, shoe racks, study tables, dressing tables and more, made for your space."
+        description="Customized furniture in Pune, including beds, wardrobes, sofas, dining tables, TV units, shoe racks and study tables, made for your space."
         image={images.dining}
       />
       <section className="section-wrap page-section">

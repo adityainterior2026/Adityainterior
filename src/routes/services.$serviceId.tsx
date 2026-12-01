@@ -3,7 +3,7 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PageIntro, PageShell, SectionHeading, WhatsAppButton } from "@/components/site";
 import { getService, services } from "@/lib/service-data";
-import { createSeo } from "@/lib/seo";
+import { createServiceSeo } from "@/lib/seo";
 
 export const Route = createFileRoute("/services/$serviceId")({
   loader: ({ params }) => {
@@ -11,18 +11,7 @@ export const Route = createFileRoute("/services/$serviceId")({
     if (!service) throw notFound();
     return service;
   },
-  head: ({ loaderData, params }) =>
-    createSeo({
-      title: `${loaderData?.name ?? "Interior Service"} | Aditya Furniture and Interior`,
-      description: loaderData?.shortDescription ?? "Complete home interior services in Pune.",
-      path: `/services/${params.serviceId}`,
-      image: loaderData?.image,
-      keywords: [
-        `${loaderData?.name ?? "interior service"} Pune`,
-        `${loaderData?.name ?? "interior service"} near me`,
-        "home interior services Pune",
-      ],
-    }),
+  head: ({ loaderData }) => (loaderData ? createServiceSeo(loaderData) : {}),
   component: ServiceDetailPage,
 });
 
@@ -59,7 +48,10 @@ function ServiceDetailPage() {
         <div className="service-detail-copy">
           <span className="eyebrow">What we provide</span>
           <h2 className="serif">{service.tagline}</h2>
-          <p>{service.description}</p>
+          <p>
+            {service.description} Our Pune team plans each {service.name.toLowerCase()} project
+            around the room, practical requirements and approved material choices.
+          </p>
           <div className="service-highlights">
             {service.highlights.map((highlight) => (
               <span key={highlight}>

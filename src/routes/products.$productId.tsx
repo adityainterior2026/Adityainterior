@@ -4,26 +4,14 @@ import { PageShell, WhatsAppButton, SectionHeading } from "@/components/site";
 import { ProductGrid } from "@/components/products";
 import { products, images } from "@/lib/furniture-data";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
-import { createSeo } from "@/lib/seo";
+import { createProductSeo } from "@/lib/seo";
 export const Route = createFileRoute("/products/$productId")({
   loader: ({ params }) => {
     const product = products.find((item) => item.id === params.productId);
     if (!product) throw notFound();
     return product;
   },
-  head: ({ loaderData, params }) =>
-    createSeo({
-      title: `${loaderData?.name ?? "Furniture"} | Aditya Furniture and Interior`,
-      description: loaderData?.description ?? "Custom furniture enquiry.",
-      path: `/products/${params.productId}`,
-      image: loaderData?.image,
-      type: "product",
-      keywords: [
-        `${loaderData?.name ?? "custom furniture"} Pune`,
-        `${loaderData?.category ?? "furniture"} manufacturer Pune`,
-        "made to order furniture Pune",
-      ],
-    }),
+  head: ({ loaderData }) => (loaderData ? createProductSeo(loaderData) : {}),
   component: Detail,
 });
 function Detail() {
@@ -66,7 +54,10 @@ function Detail() {
             Collections / {p.category}
           </Link>
           <h1 className="serif">{p.name}</h1>
-          <p>{p.description}</p>
+          <p>
+            {p.description} This made-to-order piece is manufactured in Pune with dimensions,
+            materials and finishes confirmed for your home.
+          </p>
           <span className="eyebrow">Choose a finish · {selected}</span>
           <div className="filter-tabs">
             {p.finishes.map((f) => (

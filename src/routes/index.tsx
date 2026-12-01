@@ -17,22 +17,10 @@ import homeVideo from "@/assets/home-video-optimized.mp4";
 import bedroomCatalogue from "@/assets/Aditya_Furniture_Interior_Bedroom_Package_Catalogue.pdf";
 import interiorCatalogue from "@/assets/Aditya_Furniture_Interior_Catalogue.pdf";
 import kitchenCatalogue from "@/assets/Aditya_Furniture_Interior_Modular_Kitchen_Packages.pdf";
-import { createSeo } from "@/lib/seo";
+import { getStaticSeo } from "@/lib/seo";
 
 export const Route = createFileRoute("/")({
-  head: () =>
-    createSeo({
-      title: "Aditya Furniture and Interior | Complete Home Interiors",
-      description:
-        "Direct manufacturers of complete home interiors, modular kitchens, customized furniture, false ceilings, wall painting and panelling in Pune.",
-      path: "/",
-      keywords: [
-        "turnkey interior designers Pune",
-        "2 BHK interior design Pune",
-        "3 BHK interior design Pune",
-        "home furniture manufacturer Pune",
-      ],
-    }),
+  head: () => getStaticSeo("home"),
   component: HomePage,
 });
 
@@ -118,8 +106,8 @@ function HomePage() {
             <em>Your Dream Home.</em>
           </h1>
           <p>
-            From modular kitchens and customized furniture to false ceilings, painting and wall
-            panelling, we take your home from design to installation.
+            As interior designers and direct furniture manufacturers in Pune, we create modular
+            kitchens, customized furniture and complete home interiors from design to installation.
           </p>
           <div className="hero-actions">
             <Button asChild>
@@ -163,8 +151,8 @@ function HomePage() {
             <em>Aditya Furniture</em>
           </h2>
           <p>
-            We are direct manufacturers providing complete home interior solutions end-to-end. We
-            manufacture all kinds of home interior furniture.
+            We provide turnkey interior solutions for Pune homes, with measurement, 3D design,
+            direct furniture manufacturing and coordinated installation handled end-to-end.
           </p>
           <Link to="/about" className="text-link">
             About us <ArrowRight size={16} />

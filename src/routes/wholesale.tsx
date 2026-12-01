@@ -1,21 +1,9 @@
 ﻿import { createFileRoute } from "@tanstack/react-router";
 import { PageShell, PageIntro, InquiryForm } from "@/components/site";
 import { images } from "@/lib/furniture-data";
-import { createSeo } from "@/lib/seo";
+import { getStaticSeo } from "@/lib/seo";
 export const Route = createFileRoute("/wholesale")({
-  head: () =>
-    createSeo({
-      title: "Home Interior Enquiry | Aditya Furniture and Interior",
-      description:
-        "Discuss measurements, 3D design, manufacturing and installation for your complete home interior project in Pune.",
-      path: "/wholesale",
-      keywords: [
-        "home interior quotation Pune",
-        "turnkey interior project Pune",
-        "3D interior design Pune",
-        "complete home interior package Pune",
-      ],
-    }),
+  head: () => getStaticSeo("enquiry"),
   component: Wholesale,
 });
 function Wholesale() {
@@ -24,7 +12,7 @@ function Wholesale() {
       <PageIntro
         eyebrow="Complete home interiors"
         title="Let's plan your project."
-        description="Tell us what you need for your home. Our team will discuss measurements, design, materials and execution."
+        description="Discuss 2 BHK, 3 BHK and turnkey interior solutions in Pune, including measurements, 3D design, materials, manufacturing and execution."
         image={images.office}
       />
       <section className="section-wrap page-section form-layout">

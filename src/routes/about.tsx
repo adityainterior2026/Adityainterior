@@ -3,21 +3,10 @@ import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PageIntro, PageShell, SectionHeading } from "@/components/site";
 import { images } from "@/lib/furniture-data";
-import { createSeo } from "@/lib/seo";
+import { getStaticSeo } from "@/lib/seo";
 
 export const Route = createFileRoute("/about")({
-  head: () =>
-    createSeo({
-      title: "About | Aditya Furniture and Interior",
-      description:
-        "Meet the direct manufacturers behind complete home interiors, from measurement and 3D design to manufacturing and installation in Pune.",
-      path: "/about",
-      keywords: [
-        "interior furniture manufacturer Pune",
-        "end-to-end interior company Pune",
-        "interior design and installation Pune",
-      ],
-    }),
+  head: () => getStaticSeo("about"),
   component: AboutPage,
 });
 
@@ -37,8 +26,8 @@ function AboutPage() {
         </div>
         <div className="about-body">
           <p>
-            We manufacture all kinds of home interior furniture and provide complete solutions for
-            homes, tailored to your space and preferences.
+            Based in Pune, we manufacture home interior furniture and provide complete solutions for
+            homeowners, residential clients, architects and interior design projects.
           </p>
           <p>
             Our work includes modular kitchens, customized furniture, false ceilings, wall painting

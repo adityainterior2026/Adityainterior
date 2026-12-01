@@ -165,7 +165,7 @@ export const businessConfig = {
   phoneNumbers: [
     { label: "+91 9860 196472", href: "tel:+919860196472" },
     { label: "+91 92849 81418", href: "tel:+919284981418" },
-  ],
+  ] as const,
   email: "Interiorfurniture4@gmail.com",
   whatsappNumber: "919860196472",
   whatsappLabel: "+91 9860 196472",
