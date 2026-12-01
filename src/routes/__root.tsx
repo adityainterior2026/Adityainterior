@@ -15,6 +15,8 @@ import { SitePreloader } from "../components/site-preloader";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { BASE_SEO_KEYWORDS, getSiteStructuredDataScripts } from "../lib/seo";
 
+const GOOGLE_TAG_MANAGER_ID = "GTM-NJVP52NN";
+
 function NotFoundComponent() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
@@ -117,12 +119,30 @@ function RootShell({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
       <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `window.dataLayer = window.dataLayer || [];
+window.gtag = function gtag() { window.dataLayer.push(arguments); };
+window.gtag("js", new Date());
+window.dataLayer.push({ "gtm.start": new Date().getTime(), event: "gtm.js" });`,
+          }}
+        />
+        <script async src={`https://www.googletagmanager.com/gtm.js?id=${GOOGLE_TAG_MANAGER_ID}`} />
         <HeadContent />
         <noscript>
           <style>{`.site-preloader { display: none !important; }`}</style>
         </noscript>
       </head>
       <body>
+        <noscript>
+          <iframe
+            src={`https://www.googletagmanager.com/ns.html?id=${GOOGLE_TAG_MANAGER_ID}`}
+            height="0"
+            width="0"
+            style={{ display: "none", visibility: "hidden" }}
+            title="Google Tag Manager"
+          />
+        </noscript>
         {children}
         <Scripts />
       </body>
