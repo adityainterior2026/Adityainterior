@@ -2037,6 +2037,9 @@ button:disabled {
   outline-offset: 4px;
 }
 .field-error {
+  display: block;
+  min-height: 16px;
+  margin-top: -6px;
   color: #a3261d;
   font-size: 11px;
   line-height: 1.4;

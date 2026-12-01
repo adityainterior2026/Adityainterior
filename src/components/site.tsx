@@ -499,11 +499,14 @@ export function InquiryForm({
                   {...inputProps}
                 />
               )}
-              {errors[field.name] && (
-                <small id={errorId} className="field-error" role="alert">
-                  {errors[field.name]}
-                </small>
-              )}
+              <small
+                id={errorId}
+                className="field-error"
+                role={errors[field.name] ? "alert" : undefined}
+                aria-hidden={!errors[field.name]}
+              >
+                {errors[field.name] || "\u00a0"}
+              </small>
             </label>
           );
         })}
