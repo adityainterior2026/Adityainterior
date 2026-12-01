@@ -170,7 +170,7 @@ export const businessConfig = {
   whatsappNumber: "919860196472",
   whatsappLabel: "+91 9860 196472",
   address: "Shop No. 1, Titan Tower, Survey No. 39/A-1, near HDFC Bank, Pune",
-  website: "https://adityafurnitures.com",
+  website: "https://www.adityainteriordesign.com",
   businessHours: "10:00 AM–8:30 PM",
   closedDay: "Thursday",
   wholesaleEnabled: true,

@@ -8,6 +8,9 @@ import { businessConfig, whatsappLink } from "@/lib/furniture-data";
 import { services } from "@/lib/service-data";
 import brandLogo from "@/assets/aditya-furniture-logo.webp";
 
+const WEB3FORMS_ACCESS_KEY = "a2c06e00-c204-48d1-8e35-a478e9c2eec8";
+const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
+
 const allNavItems = [
   ["Home", "/"],
   ["Our story", "/about"],
@@ -307,7 +310,7 @@ export function SectionHeading({
 export function InquiryForm({
   title = "Tell us a little about it",
   fields,
-  button = "Prepare enquiry",
+  button = "Send enquiry",
 }: {
   title?: string;
   fields: {
@@ -320,30 +323,47 @@ export function InquiryForm({
   }[];
   button?: string;
 }) {
-  const [prepared, setPrepared] = useState(false);
+  const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
   const autocompleteFor = (name: string) => {
     if (name === "name") return "name";
     if (name === "phone") return "tel";
     if (name === "email") return "email";
     return undefined;
   };
-  const submit = (event: FormEvent<HTMLFormElement>) => {
+  const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const form = new FormData(event.currentTarget);
-    const details = fields
-      .map((field) => `${field.label}: ${String(form.get(field.name) || "Not specified")}`)
-      .join("\n");
-    window.open(
-      whatsappLink(
-        `Hello, I would like to enquire with Aditya Furniture and Interior.\n\n${details}`,
-      ),
-      "_blank",
-      "noopener,noreferrer",
-    );
-    setPrepared(true);
+    const formElement = event.currentTarget;
+    const form = new FormData(formElement);
+    form.append("access_key", WEB3FORMS_ACCESS_KEY);
+    form.append("subject", `New website enquiry: ${title}`);
+    form.append("from_name", "Aditya Furniture and Interior Website");
+
+    setStatus("submitting");
+    try {
+      const response = await fetch(WEB3FORMS_ENDPOINT, {
+        method: "POST",
+        body: form,
+      });
+      const result = (await response.json()) as { success?: boolean };
+      if (!response.ok || !result.success) throw new Error("Web3Forms submission failed");
+
+      formElement.reset();
+      setStatus("success");
+    } catch (error) {
+      console.error(error);
+      setStatus("error");
+    }
   };
   return (
     <form className="inquiry-form" onSubmit={submit}>
+      <input
+        type="checkbox"
+        name="botcheck"
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+        style={{ display: "none" }}
+      />
       <h3 className="serif">{title}</h3>
       <div className="form-grid">
         {fields.map((field) => (
@@ -390,14 +410,16 @@ export function InquiryForm({
         ))}
       </div>
       <div className="form-submit">
-        <Button type="submit">
-          {button}
+        <Button type="submit" disabled={status === "submitting"}>
+          {status === "submitting" ? "Sending..." : button}
           <ArrowRight />
         </Button>
-        <p aria-live="polite">
-          {prepared
-            ? "Your message was prepared. If WhatsApp did not open, allow pop-ups and try again."
-            : "A WhatsApp message will open with your details, addressed to Aditya Furniture and Interior."}
+        <p aria-live="polite" role={status === "error" ? "alert" : undefined}>
+          {status === "success"
+            ? "Thank you. Your enquiry has been sent to our team."
+            : status === "error"
+              ? "We could not send your enquiry. Please try again or contact us on WhatsApp."
+              : "Send your details and our team will contact you about your project."}
         </p>
       </div>
     </form>

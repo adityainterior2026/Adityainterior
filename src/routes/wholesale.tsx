@@ -9,6 +9,12 @@ export const Route = createFileRoute("/wholesale")({
       description:
         "Discuss measurements, 3D design, manufacturing and installation for your complete home interior project in Pune.",
       path: "/wholesale",
+      keywords: [
+        "home interior quotation Pune",
+        "turnkey interior project Pune",
+        "3D interior design Pune",
+        "complete home interior package Pune",
+      ],
     }),
   component: Wholesale,
 });

@@ -17,6 +17,11 @@ export const Route = createFileRoute("/services/$serviceId")({
       description: loaderData?.shortDescription ?? "Complete home interior services in Pune.",
       path: `/services/${params.serviceId}`,
       image: loaderData?.image,
+      keywords: [
+        `${loaderData?.name ?? "interior service"} Pune`,
+        `${loaderData?.name ?? "interior service"} near me`,
+        "home interior services Pune",
+      ],
     }),
   component: ServiceDetailPage,
 });

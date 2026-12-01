@@ -18,6 +18,11 @@ export const Route = createFileRoute("/products/$productId")({
       path: `/products/${params.productId}`,
       image: loaderData?.image,
       type: "product",
+      keywords: [
+        `${loaderData?.name ?? "custom furniture"} Pune`,
+        `${loaderData?.category ?? "furniture"} manufacturer Pune`,
+        "made to order furniture Pune",
+      ],
     }),
   component: Detail,
 });

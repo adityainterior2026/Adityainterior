@@ -19,6 +19,12 @@ export const Route = createFileRoute("/custom-furniture")({
       description:
         "Plan made-to-measure beds, wardrobes, sofas, dining tables, TV units, kitchens and custom furniture manufactured for your Pune home.",
       path: "/custom-furniture",
+      keywords: [
+        "made to measure furniture Pune",
+        "custom sofa Pune",
+        "custom bed manufacturer Pune",
+        "custom dining table Pune",
+      ],
     }),
   component: Custom,
 });

@@ -26,6 +26,12 @@ export const Route = createFileRoute("/")({
       description:
         "Direct manufacturers of complete home interiors, modular kitchens, customized furniture, false ceilings, wall painting and panelling in Pune.",
       path: "/",
+      keywords: [
+        "turnkey interior designers Pune",
+        "2 BHK interior design Pune",
+        "3 BHK interior design Pune",
+        "home furniture manufacturer Pune",
+      ],
     }),
   component: HomePage,
 });

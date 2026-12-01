@@ -13,6 +13,37 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { SitePreloader } from "../components/site-preloader";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { businessConfig } from "../lib/furniture-data";
+import { BASE_SEO_KEYWORDS, SITE_URL } from "../lib/seo";
+
+const localBusinessSchema = {
+  "@context": "https://schema.org",
+  "@type": ["HomeAndConstructionBusiness", "FurnitureStore"],
+  "@id": `${SITE_URL}/#business`,
+  name: "Aditya Furniture and Interior",
+  url: SITE_URL,
+  logo: `${SITE_URL}/favicon.webp`,
+  image: `${SITE_URL}/favicon.webp`,
+  telephone: businessConfig.phoneNumbers[0]?.label,
+  email: businessConfig.email,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: businessConfig.address,
+    addressLocality: "Pune",
+    addressRegion: "Maharashtra",
+    addressCountry: "IN",
+  },
+  areaServed: {
+    "@type": "City",
+    name: "Pune",
+  },
+  openingHoursSpecification: {
+    "@type": "OpeningHoursSpecification",
+    dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Friday", "Saturday", "Sunday"],
+    opens: "10:00",
+    closes: "20:30",
+  },
+};
 
 function NotFoundComponent() {
   return (
@@ -86,6 +117,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           "Direct manufacturers of modular kitchens, custom furniture and complete home interiors in Pune.",
       },
       { name: "author", content: "Aditya Furniture and Interior" },
+      { name: "keywords", content: BASE_SEO_KEYWORDS.join(", ") },
+      { name: "robots", content: "index, follow, max-image-preview:large" },
+      { name: "geo.region", content: "IN-MH" },
+      { name: "geo.placename", content: "Pune" },
     ],
     links: [
       {
@@ -112,6 +147,12 @@ function RootShell({ children }: { children: ReactNode }) {
     <html lang="en">
       <head>
         <HeadContent />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(localBusinessSchema).replace(/</g, "\\u003c"),
+          }}
+        />
         <noscript>
           <style>{`.site-preloader { display: none !important; }`}</style>
         </noscript>

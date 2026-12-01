@@ -10,6 +10,12 @@ export const Route = createFileRoute("/contact")({
       description:
         "Contact Aditya Furniture and Interior in Pune for modular kitchens, custom furniture, showroom visits and complete home interior quotations.",
       path: "/contact",
+      keywords: [
+        "contact interior designer Pune",
+        "interior showroom Pune",
+        "home interior consultation Pune",
+        "interior quotation Pune",
+      ],
     }),
   component: Contact,
 });
@@ -78,7 +84,7 @@ function Contact() {
               Website
               <br />
               <small>
-                <a href={businessConfig.website}>adityafurnitures.com</a>
+                <a href={businessConfig.website}>www.adityainteriordesign.com</a>
               </small>
             </p>
           </div>

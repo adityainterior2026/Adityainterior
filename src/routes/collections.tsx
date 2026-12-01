@@ -12,6 +12,12 @@ export const Route = createFileRoute("/collections")({
       description:
         "Explore modular kitchens, wardrobes, TV units, custom furniture, ceilings, painting and complete home interior services in Pune.",
       path: "/collections",
+      keywords: [
+        "interior design services Pune",
+        "modular wardrobe Pune",
+        "custom TV unit Pune",
+        "home renovation Pune",
+      ],
     }),
   component: Collections,
 });

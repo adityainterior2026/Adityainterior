@@ -16,6 +16,9 @@ describe("security headers", () => {
     expect(response.headers.get("x-frame-options")).toBe("DENY");
     expect(response.headers.get("content-security-policy")).toContain("object-src 'none'");
     expect(response.headers.get("content-security-policy")).toContain(
+      "connect-src 'self' https://api.web3forms.com",
+    );
+    expect(response.headers.get("content-security-policy")).toContain(
       "frame-src https://www.google.com",
     );
     expect(await response.text()).toBe("ok");

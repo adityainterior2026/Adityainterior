@@ -10,6 +10,12 @@ export const Route = createFileRoute("/projects")({
       description:
         "Browse modular kitchens, wardrobes, living spaces, bedrooms, ceilings and complete home interior inspiration from Aditya Furniture and Interior.",
       path: "/projects",
+      keywords: [
+        "interior design ideas Pune",
+        "modular kitchen designs Pune",
+        "bedroom interior design Pune",
+        "living room interior Pune",
+      ],
     }),
   component: Projects,
 });

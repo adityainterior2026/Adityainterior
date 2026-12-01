@@ -12,6 +12,11 @@ export const Route = createFileRoute("/about")({
       description:
         "Meet the direct manufacturers behind complete home interiors, from measurement and 3D design to manufacturing and installation in Pune.",
       path: "/about",
+      keywords: [
+        "interior furniture manufacturer Pune",
+        "end-to-end interior company Pune",
+        "interior design and installation Pune",
+      ],
     }),
   component: AboutPage,
 });

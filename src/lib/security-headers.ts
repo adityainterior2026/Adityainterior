@@ -2,7 +2,7 @@ const SECURITY_HEADERS = {
   "content-security-policy": [
     "default-src 'self'",
     "base-uri 'self'",
-    "connect-src 'self'",
+    "connect-src 'self' https://api.web3forms.com",
     "font-src 'self' https://fonts.gstatic.com",
     "form-action 'self'",
     "frame-src https://www.google.com",
